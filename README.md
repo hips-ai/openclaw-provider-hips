@@ -5,7 +5,7 @@
 ## Install
 
 ```sh
-openclaw plugins install @hips-ai/openclaw-provider-hips
+openclaw plugins install npm:@hips-ai/openclaw-provider-hips
 openclaw gateway restart
 openclaw onboard --auth-choice hips-api-key
 ```
