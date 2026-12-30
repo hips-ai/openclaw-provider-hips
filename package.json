@@ -1,7 +1,7 @@
 {
   "name": "@hips-ai/openclaw-provider-hips",
   "version": "0.1.0",
-  "description": "HIPS model provider plugin for OpenClaw: open-weight models on a distributed GPU network.",
+  "description": "HIPS model provider plugin for OpenClaw: chat, image, speech and embedding models on a distributed GPU network.",
   "type": "module",
   "license": "MIT",
   "author": "HIPS <engineering@hips.com>",

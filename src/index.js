@@ -1,8 +1,13 @@
 import { defineSingleProviderPluginEntry } from "openclaw/plugin-sdk/provider-entry";
 import manifest from "../openclaw.plugin.json" with { type: "json" };
+import { registerMedia } from "./media.js";
 
-// The Certified pool, with fallback off.
-const { headers } = manifest.modelCatalog.providers.hips;
+// The headers that pin the Certified pool, for the models that have one.
+const pinned = new Map(
+  manifest.modelCatalog.providers.hips.models
+    .filter((model) => model.headers)
+    .map((model) => [model.id, model.headers]),
+);
 
 export default defineSingleProviderPluginEntry({
   id: manifest.id,
@@ -11,16 +16,12 @@ export default defineSingleProviderPluginEntry({
   manifest,
   provider: {
     label: "HIPS",
-    catalog: {
-      // The live list drops a model HIPS no longer serves; it adds none without limits and prices here.
-      liveModelDiscovery: { acceptUnknownModel: () => false },
-    },
-    // Sends the pool headers with every model request. A header you set yourself wins.
-    wrapStreamFn: ({ streamFn }) => {
-      if (!streamFn) return undefined;
-      const stream = (model, context, options) =>
-        streamFn(model, context, { ...options, headers: { ...headers, ...model.headers, ...options?.headers } });
-      return Object.assign(stream, { preservesGenericCompatibility: true });
+    catalog: { liveModelDiscovery: { acceptUnknownModel: () => false } },
+    // Every path that resolves a model gets its headers; one the user set wins.
+    normalizeResolvedModel: ({ model }) => {
+      const headers = pinned.get(model.id);
+      return headers && { ...model, headers: { ...headers, ...model.headers } };
     },
   },
+  register: registerMedia,
 });

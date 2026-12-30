@@ -10,14 +10,15 @@ Create your API key at <https://console.hips.com/keys>. OpenClaw also reads it f
 
 ## What you get
 
-- Open-weight chat models with tool use, their context limits and their prices
+- Every chat model on HIPS with tool use, open-weight and proprietary, with context limits and prices
 - Thinking levels per model
+- Image generation and editing, speech, transcription and embeddings, on the same key
 - The provider id `hips`, for example `hips/deepseek-v4.1-flash`
 
 ## What it sends
 
-- Your requests to `https://ai.hips.com/v1`, with your HIPS API key.
-- Requests run in the Certified pool, with fallback off. See [Security at HIPS](https://hips.com/docs/security).
+- Your requests to `https://ai.hips.com`, with your HIPS API key.
+- Models with a Certified pool run in it, with fallback off. Proprietary models run on their maker's terms. See [Security at HIPS](https://hips.com/docs/security).
 - The plugin itself sends no telemetry.
 
 Docs: <https://hips.com/docs>. MIT license.
