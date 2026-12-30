@@ -4,7 +4,11 @@
 
 ## Install
 
-Not published yet. The install command comes with the first release.
+```sh
+openclaw plugins install @hips-ai/openclaw-provider-hips
+openclaw gateway restart
+openclaw onboard --auth-choice hips-api-key
+```
 
 Create your API key at <https://console.hips.com/keys>. OpenClaw also reads it from `HIPS_API_KEY`.
 
