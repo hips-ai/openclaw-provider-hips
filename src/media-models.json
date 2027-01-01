@@ -19,6 +19,8 @@
       "flux-1.1-pro",
       "flux-2-max",
       "flux-2-pro",
+      "flux.2-klein-4b",
+      "flux.2-klein-9b",
       "ming-image-0.2-design",
       "nano-banana-2",
       "nano-banana-2-lite",
@@ -27,11 +29,13 @@
       "p-image-2",
       "p-image-edit",
       "qwen-image-3.0-pro",
+      "qwen-image-edit-2511-20b",
       "seedream-4",
       "seedream-4.5",
       "seedream-5.0-pro",
       "seedream-5.5",
-      "wan2.7-image-edit"
+      "wan2.7-image-edit",
+      "z-image-turbo-6.2b"
     ]
   },
   "speech": {
@@ -116,6 +120,7 @@
   "embedding": {
     "defaultModel": "qwen3-embedding-8b",
     "models": [
+      "qwen3-embedding-0.6b",
       "qwen3-embedding-8b"
     ]
   }
